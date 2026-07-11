@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>MythWeaver AI</title>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+    <section id="landing-screen" class="landing-screen">
+        <div class="landing-content">
+            <div class="logo-mark">✦</div>
+
+            <h1>MythWeaver</h1>
+
+            <p>
+                A world that does not exist yet.<br>
+                An adventure created only for you.
+            </p>
+
+            <button
+                id="begin-button"
+                class="begin-button"
+                type="button"
+            >
+                Begin Adventure
+            </button>
+        </div>
+    </section>
+
+    <section
+        id="loading-screen"
+        class="loading-screen hidden"
+    >
+        <div class="loading-content">
+            <div class="spinner"></div>
+
+            <h2 id="loading-title">
+                Creating your world...
+            </h2>
+
+            <p id="loading-message">
+                Building a new adventure.
+            </p>
+        </div>
+    </section>
+
+    <section
+        id="game-screen"
+        class="game-screen hidden"
+    >
+        <header class="game-header">
+            <button
+                id="map-button"
+                class="map-button hidden"
+                type="button"
+            >
+                <span class="map-icon">⌖</span>
+                Map
+            </button>
+
+            <div class="campaign-heading">
+                <p id="genre-label" class="eyebrow"></p>
+                <h1 id="campaign-title">MythWeaver</h1>
+                <p id="theme-label" class="theme-label"></p>
+            </div>
+
+            <button
+                id="new-adventure-button"
+                class="outline-button"
+                type="button"
+            >
+                New Adventure
+            </button>
+        </header>
+
+        <main class="game-layout">
+            <section class="story-panel">
+                <div class="world-bar">
+                    <div>
+                        <small>LOCATION</small>
+                        <strong id="location"></strong>
+                    </div>
+
+                    <div class="world-tags">
+                        <span id="world-time"></span>
+                        <span id="weather"></span>
+                    </div>
+                </div>
+
+                <div class="objective-box">
+                    <small>CURRENT OBJECTIVE</small>
+                    <strong id="objective"></strong>
+                </div>
+
+                <article class="story">
+                    <p class="speaker">Game Master</p>
+                    <p id="narration"></p>
+                </article>
+
+                <div
+                    id="item-notice"
+                    class="item-notice hidden"
+                ></div>
+
+                <form id="action-form">
+                    <label for="action">
+                        What do you do?
+                    </label>
+
+                    <div class="action-row">
+                        <textarea
+                            id="action"
+                            rows="2"
+                            maxlength="700"
+                            placeholder="Describe your action..."
+                            required
+                        ></textarea>
+
+                        <button
+                            id="send-button"
+                            type="submit"
+                        >
+                            Continue
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="character-panel">
+                <p class="panel-label">YOUR CHARACTER</p>
+
+                <div class="avatar">✦</div>
+
+                <h2 id="player-name"></h2>
+                <p id="player-class"></p>
+
+                <div class="stat">
+                    <div class="stat-heading">
+                        <span>Health</span>
+                        <span id="hp-text"></span>
+                    </div>
+
+                    <div class="health-track">
+                        <div
+                            id="health-bar"
+                            class="health-bar"
+                        ></div>
+                    </div>
+                </div>
+
+                <div class="inventory">
+                    <h3>Inventory</h3>
+                    <ul id="inventory-list"></ul>
+                </div>
+
+                <div class="turn-box">
+                    Turn <strong id="turn-number">0</strong>
+                </div>
+            </aside>
+        </main>
+    </section>
+
+    <section
+        id="map-modal"
+        class="map-modal hidden"
+        aria-hidden="true"
+    >
+        <div
+            id="map-backdrop"
+            class="map-backdrop"
+        ></div>
+
+        <div class="map-window">
+            <div class="map-window-header">
+                <div>
+                    <p class="map-overline">CAMPAIGN MAP</p>
+                    <h2 id="map-title">The Known World</h2>
+                </div>
+
+                <button
+                    id="close-map-button"
+                    class="close-map-button"
+                    type="button"
+                    aria-label="Close map"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div class="map-image-container">
+                <img
+                    id="map-image"
+                    src=""
+                    alt="AI-generated campaign map"
+                >
+
+                <div
+                    id="map-unavailable"
+                    class="map-unavailable hidden"
+                >
+                    The map could not be generated.
+                </div>
+            </div>
+
+            <p class="map-hint">
+                Close the map to continue the adventure.
+            </p>
+        </div>
+    </section>
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+</body>
+</html>
